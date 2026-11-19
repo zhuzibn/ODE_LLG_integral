@@ -1,13 +1,21 @@
-function results = run_all_benchmarks()
+function results = run_all_benchmarks(output_root)
 %RUN_ALL_BENCHMARKS Generate current LLGS benchmark results and plots.
 %
+% output_root must be a new directory; omitted paths get a fresh directory.
 % The baseline directory is intentionally not modified by this harness.
 
 repo_root = fileparts(fileparts(mfilename('fullpath')));
 bench_root = fileparts(mfilename('fullpath'));
 cases_root = fullfile(bench_root, 'cases');
-current_root = fullfile(bench_root, 'current');
-reports_root = fullfile(bench_root, 'reports');
+addpath(repo_root);
+if nargin < 1
+    current_parent = fullfile(bench_root, 'current');
+    if ~isfolder(current_parent)
+        mkdir(current_parent);
+    end
+    output_root = tempname(current_parent);
+end
+output_root = validate_llg_output_path(output_root, 'directory');
 
 case_names = { ...
     'pma_relax_no_current', ...
@@ -15,24 +23,20 @@ case_names = { ...
     'pma_sot_current' ...
     };
 
-if ~exist(current_root, 'dir')
-    mkdir(current_root);
-end
-if ~exist(reports_root, 'dir')
-    mkdir(reports_root);
-end
-
-addpath(repo_root);
+mkdir(output_root);
 
 results = struct([]);
 for case_idx = 1:numel(case_names)
     case_name = case_names{case_idx};
     case_dir = fullfile(cases_root, case_name);
-    out_file = fullfile(current_root, [case_name '.mat']);
-    plot_file = fullfile(reports_root, [case_name '_magnetization.png']);
+    out_file = validate_llg_output_path( ...
+        fullfile(output_root, [case_name '.mat']), 'file');
+    plot_file = validate_llg_output_path( ...
+        fullfile(output_root, [case_name '_magnetization.png']), 'file');
 
     fprintf('Running %s...\n', case_name);
     result = run_one_case(repo_root, case_dir, case_name);
+    validate_llg_output_path(out_file, 'file');
     save(out_file, '-struct', 'result');
     plot_benchmark_result(result, plot_file);
 
@@ -43,8 +47,7 @@ for case_idx = 1:numel(case_names)
     results(case_idx).max_norm_error = result.max_norm_error; %#ok<AGROW>
 end
 
-fprintf('Saved %d benchmark result file(s) to %s\n', numel(case_names), current_root);
-fprintf('Saved %d magnetization plot(s) to %s\n', numel(case_names), reports_root);
+fprintf('Saved %d benchmark results and plots to %s\n', numel(case_names), output_root);
 end
 
 function result = run_one_case(repo_root, case_dir, case_name)
@@ -85,13 +88,15 @@ cfg.thermal.temperature = TT;
 cfg.initial.magnetization = m_init;
 cfg.output.plot = 0;
 
+metadata = llg_run_metadata(cfg, { ...
+    [mfilename('fullpath') '.m'], fullfile(case_dir, 'params.m')});
 [tt, mmx, mmy, mmz] = rk4_4llg_solver(cfg);
+metadata.provenance.rng_after = rng;
 
 trajectory = [mmx(:), mmy(:), mmz(:)];
 final_m = trajectory(end, :);
 norm_error = abs(sqrt(sum(trajectory.^2, 2)) - 1);
 
-metadata = struct();
 metadata.case_name = case_name;
 metadata.rng_seed = 1;
 metadata.rng_algorithm = 'twister';

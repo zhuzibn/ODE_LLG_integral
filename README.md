@@ -66,6 +66,42 @@ validated parameter struct used for the run; the time and magnetization
 outputs are stored as `result.tt`, `result.mmx`, `result.mmy`, and
 `result.mmz`.
 
+Existing destinations are rejected before integration. In the GUI, select a new
+filename after a save. The same guarded path is available programmatically:
+
+```matlab
+result = run_llg_and_save(cfg, 'my_run.mat');
+% Explicitly replace an ordinary result, when intended:
+result = run_llg_and_save(cfg, 'my_run.mat', true);
+```
+
+The destination's parent folder must already exist. Relative paths use MATLAB's
+current folder. Accepted baselines and their manifest cannot be replaced through
+these APIs, even with `overwrite=true`; resolved links and existing hard-link
+aliases to references are protected. Concurrent writers are not supported.
+
+New production results use **schema 2**, retaining the existing parameters and
+array fields. They also save units, component order `[x,y,z]`, initial state,
+effective constants, solver settings, requested and actual sampled end time, and
+provenance captured before integration: UTC time, Git identity/status, hashes and
+resolved paths of the used source files, MATLAB/toolbox/platform/CPU information,
+and RNG state before/after integration. Missing Git information has an actual
+probe status/reason. Source hashes identify local changes; retain the matching
+source files to reproduce an uncommitted version.
+
+To replay a thermal run in the same MATLAB/toolbox environment, restore
+`rng(result.provenance.rng_before)` before calling the solver with `result.params`.
+This records the existing per-RK-stage noise draws; it does not establish
+stochastic accuracy or cross-environment reproducibility. `main.m` still uses
+its existing RNG policy. Time sampling still uses
+`round(runtime/tstep)` intervals and can round a requested final time.
+
+The guards and schema apply to the maintained root/GUI and benchmark paths.
+`2022TrainableNeuron/` is a historical experiment with an unguarded fixed-name
+workspace save. Run it only in an isolated copy if needed; its results do not
+use this contract. Baseline ownership and fresh-run commands are documented in
+[benchmarks/README.md](benchmarks/README.md).
+
 ## Parameter groups
 
 - `cfg.material`: saturation magnetization and damping.

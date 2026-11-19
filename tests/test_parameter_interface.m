@@ -60,7 +60,7 @@ result = run_llg_and_save(cfg, output_file);
 saved = load(output_file, 'result');
 
 verifyEqual(testCase, saved.result, result);
-verifyEqual(testCase, result.schema_version, 1);
+verifyEqual(testCase, result.schema_version, 2);
 verifyEqual(testCase, result.params, cfg);
 verifySize(testCase, [result.tt, result.mmx, result.mmy, result.mmz], ...
     [5, 4]);

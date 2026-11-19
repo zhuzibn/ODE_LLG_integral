@@ -1,5 +1,23 @@
 ## Source Code Changes
 
+### 2026-11-19 — Protect and trace simulation outputs and strict regressions
+
+- Reject existing root/GUI results by default, permit explicit non-reference
+  replacement, and allocate fresh benchmark directories containing MATs and PNGs.
+  Resolve relative paths from MATLAB's current directory and protect references
+  through path, junction and hard-link aliases.
+- Save schema-2 effective inputs, units, solver/time settings, RNG states,
+  source hashes, Git status and runtime provenance in maintained save paths.
+- Require the complete three-case regression inventory, accepted reference
+  hashes, compatible inputs, exact clocks, finite full trajectories and raw
+  invariants. Fix the comparator's malformed-data error reporting; stale tracked
+  2 ns candidates are retained and no longer reused by ordinary benchmark runs.
+- Preserve physics, defaults and accepted MATs; add a clearly labeled historical
+  input manifest, corruption/replay/protection tests and documented fresh-run
+  commands. Original baseline environment metadata remains unknown.
+- Prevention: test interior-only and clock corruption, rejected writes and RNG
+  replay; keep baseline replacement separate from ordinary runs.
+
 ### 2026-09-10 — Make field-like torque controls independent
 
 - Fixed the canonical and legacy STT/SOT field-like enable flags so each

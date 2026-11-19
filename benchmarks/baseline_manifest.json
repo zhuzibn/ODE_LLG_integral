@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "accepted_source_commit": "3602bb20fa39171a8c9efe6e0f28cc00e6038d95",
+  "acceptance_record": "CHANGELOG.md: 2026-08-12, accepted 6 ns trajectories",
+  "generation_command": "addpath('benchmarks'); run_all_benchmarks",
+  "original_environment": "Unknown: not stored in accepted artifacts",
+  "input_evidence": "Reconstructed 2026-11-19 from acceptance revision; not original run metadata",
+  "component_order": [
+    "x",
+    "y",
+    "z"
+  ],
+  "time_unit": "s",
+  "trajectory_unit": "1",
+  "rng_seed": 1,
+  "rng_algorithm": "twister",
+  "tolerance": 1E-10,
+  "cases": [
+    {
+      "name": "pma_relax_no_current",
+      "sha256": "124aa37cd7146e5c2c56def6b6976727fd8e2d9b60bd3cd7953d220d413c06f7",
+      "config": {
+        "material": {
+          "Ms": 1000,
+          "damping": 0.01
+        },
+        "geometry": {
+          "LFL": 5E-8,
+          "WFL": 5E-8,
+          "tFL": 6E-10,
+          "LHM": 5.5E-8,
+          "WHM": 5.5E-8,
+          "tHM": 2E-9
+        },
+        "solver": {
+          "runtime": 6E-9,
+          "tstep": 5E-12,
+          "method": "rk4",
+          "dimensionless": 0,
+          "g": []
+        },
+        "fields": {
+          "anisotropy_mode": 2,
+          "Hk": 2.0106192982974678,
+          "external": [
+            0,
+            0,
+            0
+          ],
+          "demag_tensor": [
+            [
+              0.019682378643879062,
+              0,
+              0
+            ],
+            [
+              0,
+              0.019682378643879062,
+              0
+            ],
+            [
+              0,
+              0,
+              0.960635227939411
+            ]
+          ],
+          "dipole_enabled": 0,
+          "dipole_tensor": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "torques": {
+          "stt": {
+            "damping_like_enabled": 0,
+            "field_like_enabled": 0,
+            "current_density": 0,
+            "free_layer_polarization": 0.4,
+            "polarization": [
+              0,
+              0,
+              1
+            ],
+            "pinned_magnetization": [
+              0,
+              0,
+              1
+            ],
+            "field_like_ratio": 0
+          },
+          "sot": {
+            "damping_like_enabled": 0,
+            "field_like_enabled": 0,
+            "current_density": 0,
+            "spin_hall_angle": 0.2,
+            "spin_diffusion_length": 5E-9,
+            "polarization": [
+              0,
+              1,
+              0
+            ],
+            "field_like_ratio": 0
+          }
+        },
+        "thermal": {
+          "enabled": 0,
+          "temperature": 300
+        },
+        "initial": {
+          "magnetization": [
+            0.70710678118654746,
+            0,
+            0.70710678118654757
+          ]
+        },
+        "output": {
+          "plot": 0,
+          "line_width": 2
+        }
+      },
+      "constants": {
+        "gam": 1.760859644E+11,
+        "ele": 1.602176565E-19,
+        "mu_0": 1.25663706143592E-6,
+        "mub": 9.274E-24,
+        "hbar_over_e_eVs_or_Js_per_C": 6.5821195144E-16,
+        "kb": 1.38064852E-23
+      },
+      "legacy_parameters": {
+        "runtime": 6E-9,
+        "tstep": 5E-12,
+        "totstep": 1201,
+        "m_init": [
+          0.70710678118654746,
+          0,
+          0.70710678118654757
+        ],
+        "Ms": 1000,
+        "alp": 0.01,
+        "Hk": 2.0106192982974678,
+        "Hext": [
+          0,
+          0,
+          0
+        ],
+        "jc_STT": 0,
+        "jc_SOT": 0,
+        "thetaSH": 0.2,
+        "thermalnois": 0,
+        "dimensionlessLLG": 0
+      }
+    },
+    {
+      "name": "pma_stt_current",
+      "sha256": "07d1891cef6e2679566fabdb70a3863c04573a9f969d252235d9b1174d1f07c3",
+      "config": {
+        "material": {
+          "Ms": 1000,
+          "damping": 0.01
+        },
+        "geometry": {
+          "LFL": 5E-8,
+          "WFL": 5E-8,
+          "tFL": 6E-10,
+          "LHM": 5.5E-8,
+          "WHM": 5.5E-8,
+          "tHM": 2E-9
+        },
+        "solver": {
+          "runtime": 6E-9,
+          "tstep": 5E-12,
+          "method": "rk4",
+          "dimensionless": 0,
+          "g": []
+        },
+        "fields": {
+          "anisotropy_mode": 2,
+          "Hk": 2.0106192982974678,
+          "external": [
+            0,
+            0,
+            0
+          ],
+          "demag_tensor": [
+            [
+              0.019682378643879062,
+              0,
+              0
+            ],
+            [
+              0,
+              0.019682378643879062,
+              0
+            ],
+            [
+              0,
+              0,
+              0.960635227939411
+            ]
+          ],
+          "dipole_enabled": 0,
+          "dipole_tensor": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "torques": {
+          "stt": {
+            "damping_like_enabled": 1,
+            "field_like_enabled": 0,
+            "current_density": 5.0E+10,
+            "free_layer_polarization": 0.4,
+            "polarization": [
+              0,
+              0,
+              1
+            ],
+            "pinned_magnetization": [
+              0,
+              0,
+              1
+            ],
+            "field_like_ratio": 0
+          },
+          "sot": {
+            "damping_like_enabled": 0,
+            "field_like_enabled": 0,
+            "current_density": 0,
+            "spin_hall_angle": 0.2,
+            "spin_diffusion_length": 5E-9,
+            "polarization": [
+              0,
+              1,
+              0
+            ],
+            "field_like_ratio": 0
+          }
+        },
+        "thermal": {
+          "enabled": 0,
+          "temperature": 300
+        },
+        "initial": {
+          "magnetization": [
+            0.0871557427476582,
+            0,
+            -0.99619469809174555
+          ]
+        },
+        "output": {
+          "plot": 0,
+          "line_width": 2
+        }
+      },
+      "constants": {
+        "gam": 1.760859644E+11,
+        "ele": 1.602176565E-19,
+        "mu_0": 1.25663706143592E-6,
+        "mub": 9.274E-24,
+        "hbar_over_e_eVs_or_Js_per_C": 6.5821195144E-16,
+        "kb": 1.38064852E-23
+      },
+      "legacy_parameters": {
+        "runtime": 6E-9,
+        "tstep": 5E-12,
+        "totstep": 1201,
+        "m_init": [
+          0.0871557427476582,
+          0,
+          -0.99619469809174555
+        ],
+        "Ms": 1000,
+        "alp": 0.01,
+        "Hk": 2.0106192982974678,
+        "Hext": [
+          0,
+          0,
+          0
+        ],
+        "jc_STT": 5.0E+10,
+        "jc_SOT": 0,
+        "thetaSH": 0.2,
+        "thermalnois": 0,
+        "dimensionlessLLG": 0
+      }
+    },
+    {
+      "name": "pma_sot_current",
+      "sha256": "2119484e3246437d42f9883b0c26c60467e728837368ca933f8712afd23903aa",
+      "config": {
+        "material": {
+          "Ms": 1000,
+          "damping": 0.01
+        },
+        "geometry": {
+          "LFL": 5E-8,
+          "WFL": 5E-8,
+          "tFL": 6E-10,
+          "LHM": 5.5E-8,
+          "WHM": 5.5E-8,
+          "tHM": 2E-9
+        },
+        "solver": {
+          "runtime": 6E-9,
+          "tstep": 5E-12,
+          "method": "rk4",
+          "dimensionless": 0,
+          "g": []
+        },
+        "fields": {
+          "anisotropy_mode": 2,
+          "Hk": 2.0106192982974678,
+          "external": [
+            0.2,
+            0,
+            0
+          ],
+          "demag_tensor": [
+            [
+              0.019682378643879062,
+              0,
+              0
+            ],
+            [
+              0,
+              0.019682378643879062,
+              0
+            ],
+            [
+              0,
+              0,
+              0.960635227939411
+            ]
+          ],
+          "dipole_enabled": 0,
+          "dipole_tensor": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "torques": {
+          "stt": {
+            "damping_like_enabled": 0,
+            "field_like_enabled": 0,
+            "current_density": 0,
+            "free_layer_polarization": 0.4,
+            "polarization": [
+              0,
+              0,
+              1
+            ],
+            "pinned_magnetization": [
+              0,
+              0,
+              1
+            ],
+            "field_like_ratio": 0
+          },
+          "sot": {
+            "damping_like_enabled": 1,
+            "field_like_enabled": 0,
+            "current_density": 2.0E+12,
+            "spin_hall_angle": 0.2,
+            "spin_diffusion_length": 5E-9,
+            "polarization": [
+              0,
+              1,
+              0
+            ],
+            "field_like_ratio": 0
+          }
+        },
+        "thermal": {
+          "enabled": 0,
+          "temperature": 300
+        },
+        "initial": {
+          "magnetization": [
+            0.0871557427476582,
+            0,
+            -0.99619469809174555
+          ]
+        },
+        "output": {
+          "plot": 0,
+          "line_width": 2
+        }
+      },
+      "constants": {
+        "gam": 1.760859644E+11,
+        "ele": 1.602176565E-19,
+        "mu_0": 1.25663706143592E-6,
+        "mub": 9.274E-24,
+        "hbar_over_e_eVs_or_Js_per_C": 6.5821195144E-16,
+        "kb": 1.38064852E-23
+      },
+      "legacy_parameters": {
+        "runtime": 6E-9,
+        "tstep": 5E-12,
+        "totstep": 1201,
+        "m_init": [
+          0.0871557427476582,
+          0,
+          -0.99619469809174555
+        ],
+        "Ms": 1000,
+        "alp": 0.01,
+        "Hk": 2.0106192982974678,
+        "Hext": [
+          0.2,
+          0,
+          0
+        ],
+        "jc_STT": 0,
+        "jc_SOT": 2.0E+12,
+        "thetaSH": 0.2,
+        "thermalnois": 0,
+        "dimensionlessLLG": 0
+      }
+    }
+  ]
+}
