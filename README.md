@@ -9,14 +9,44 @@ The root solver uses one validated, nested parameter object:
 5. `field_eta.m`: calculates effective fields and torque coefficients.
 6. `LLG_solver.m`: evaluates the LLGS right-hand side.
 
+## Custom parameters
+
+Run from the repository root with MATLAB (tested with R2024b Update 1).
+This deterministic CPU example needs no GPU; thermal-noise runs additionally
+require Statistics and Machine Learning Toolbox. The damping, drive and timing
+below are illustrative inputs, not a validated material parameter set.
 Create the defaults, override the values needed for the run, and call the
 solver without caller-workspace variables or caller-supplied constants:
 
 ```matlab
 cfg = default_params();
-cfg.solver.runtime = 10e-9;
+cfg.material.damping = 0.02;                 % dimensionless
+cfg.torques.sot.damping_like_enabled = 1;
+cfg.torques.sot.current_density = 1e10;       % A/m^2
+cfg.solver.runtime = 2e-9;                   % s
+cfg.solver.tstep = 5e-12;                    % s
+cfg.thermal.enabled = 0;
 [tt, mmx, mmy, mmz] = rk4_4llg_solver(cfg);
 ```
+
+This example is source-reviewed; it was not rerun for the documentation update.
+It returns arrays in memory and writes no files. For a guarded MAT save,
+use `run_llg_and_save(cfg, 'my_run.mat')` with a fresh filename and an existing
+parent directory; see [Parameter GUI](#parameter-gui) for the shared save policy.
+Calling `main.m` instead recreates its own configuration and RNG policy.
+
+[`default_params.m`](default_params.m) is the complete editable field list;
+the [parameter groups](#parameter-groups) and [units](#units) below explain its
+layout. Constants come from `physical_constants.m`, and effective coefficients
+are derived internally. `validate_params` rejects unknown/missing fields,
+nonfinite or malformed inputs and unsupported selections. Runtime, timestep
+and saturation magnetization must be positive; damping must be nonnegative.
+Initial magnetization and polarization vectors must have unit length; use row
+vectors as in `default_params()`.
+Use `method='rk4'`. The default dimensional mode needs no user-supplied `g`;
+dimensionless mode requires a finite real scalar `g`. The solver uses
+`round(runtime/tstep)` intervals, so choose an integral ratio when an exact
+requested end time matters.
 
 `default_params(overrides)` also accepts a small recursive struct override.
 Every named field must already exist in the default object, so misspellings
