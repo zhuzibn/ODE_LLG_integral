@@ -68,6 +68,17 @@ configurations reconstructed from acceptance commit
 exactly, but original environment metadata was not saved and remains unknown.
 The manifest distinguishes reconstruction from original run provenance.
 
+On 2026-12-03, the project owner accepted the recorded Windows MATLAB R2024b
+Update 1 reproduction environment for this three-case suite. The manifest's
+`accepted_reproduction` section preserves the environment/toolbox inventory,
+generation command, source hashes, retained-output hashes and exact comparison
+results. All 14 recorded source files match committed revision
+`05822231c360a414c8eac9eaab2b6cf75d6e0a75`; the original dirty base commit alone
+does not identify the reproduced implementation. `original_environment` remains
+unknown. The acceptance preserves all reference MATs, hashes, inputs and
+tolerances. See the [revalidation record](../docs/cq01-revalidation-20261203.md)
+for the distinction between historical simulation and fresh evidence checks.
+
 No ordinary run, comparison or test promotes/replaces references or updates the
 manifest. Replacing accepted references requires explicit review and acceptance
 of the resulting behavior and a coordinated manifest update. Missing reference

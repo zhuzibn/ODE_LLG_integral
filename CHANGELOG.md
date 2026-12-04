@@ -1,5 +1,16 @@
 ## Source Code Changes
 
+### 2026-12-03 — Accept the verified regression reproduction environment
+
+- Record Windows MATLAB R2024b Update 1 as the accepted reproduction environment
+  for the unchanged relaxation/STT/SOT references, retaining the unknown original
+  environment separately. Preserve environment, source and candidate identities
+  and exact comparison results in the protected baseline manifest.
+- Re-check all three retained trajectories and clocks exactly, match all 14
+  recorded source hashes to committed revision `05822231c360a414c8eac9eaab2b6cf75d6e0a75`,
+  and preserve reference MATs, effective inputs and tolerances. No solver change
+  or new integration; see `docs/cq01-revalidation-20261203.md`.
+
 ### 2026-11-19 — Protect and trace simulation outputs and strict regressions
 
 - Reject existing root/GUI results by default, permit explicit non-reference

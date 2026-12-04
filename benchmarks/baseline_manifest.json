@@ -5,6 +5,200 @@
   "generation_command": "addpath('benchmarks'); run_all_benchmarks",
   "original_environment": "Unknown: not stored in accepted artifacts",
   "input_evidence": "Reconstructed 2026-11-19 from acceptance revision; not original run metadata",
+  "accepted_reproduction": {
+    "accepted_on": "2026-12-03",
+    "acceptance": "Project owner authorized adoption of the verified reproduction environment for the unchanged three-case deterministic regression suite.",
+    "scope": "PMA relaxation, STT and SOT; 6 ns, 5 ps, 1201 samples; no reference replacement or tolerance change.",
+    "execution_date": "2026-11-19",
+    "environment": {
+      "matlab_version": "24.2.0.2740171 (R2024b) Update 1",
+      "matlab_release": "2024b",
+      "platform": "PCWIN64",
+      "toolboxes": [
+        {
+          "Name": "Curve Fitting Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Deep Learning Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "MATLAB",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Optimization Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Parallel Computing Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Partial Differential Equation Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Statistics and Machine Learning Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        },
+        {
+          "Name": "Symbolic Math Toolbox",
+          "Version": "24.2",
+          "Release": "(R2024b)",
+          "Date": "21-Jun-2024"
+        }
+      ],
+      "cpu_threads_available_to_jvm": 20,
+      "processor_identifier": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+    },
+    "generation_command": "matlab -wait -batch \"cd('D:/Git_control/spin_dynamics/ODE_LLG_integral'); run('tests/run_all_tests.m'); addpath('benchmarks'); r=run_all_benchmarks(); compare_to_baseline(1e-10,fileparts(r(1).output_file)); fprintf('FINAL_RUN=%s\\n',fileparts(r(1).output_file));\"",
+    "execution_report": "../docs/cq-01-03-04-report.md",
+    "acceptance_report": "../docs/cq01-revalidation-20261203.md",
+    "historical_source_state": {
+      "commit": "c9c7a850ba05f61500447a40912c133053765248",
+      "branch": "codex-cq-01-03-04",
+      "dirty": true,
+      "identity_basis": "Recorded per-file hashes identify the uncommitted implementation; the historical base commit alone does not."
+    },
+    "reproducing_source_commit": "05822231c360a414c8eac9eaab2b6cf75d6e0a75",
+    "source_hashes": [
+      {
+        "path": "LLG_solver.m",
+        "sha256": "61fa4fa40afbec2fc10ac426c83226f823af96294dac5d95cf86c5abada2e7b4"
+      },
+      {
+        "path": "benchmarks/cases/pma_relax_no_current/params.m",
+        "sha256": "3af08c93efa40dcdd92cc8739f4827aba1f49ee67e9b8504c00eaba7c3263f5f"
+      },
+      {
+        "path": "benchmarks/cases/pma_sot_current/params.m",
+        "sha256": "1c4c191e13059874fbb36bd5c049458b3ddb408b0e2fb25f70a5be06893cc7f7"
+      },
+      {
+        "path": "benchmarks/cases/pma_stt_current/params.m",
+        "sha256": "f43dab89137fd6f8f71458543a056e207384dc4ea922170d7024ab8469f15b51"
+      },
+      {
+        "path": "benchmarks/run_all_benchmarks.m",
+        "sha256": "332b493a8b554585cc9e53f327e5ca56866c1b4d3c65139125a37f1e130555d7"
+      },
+      {
+        "path": "default_params.m",
+        "sha256": "62f64c4c5fb9c99bcc385e117ed498ec25dd89295ed56ffc01f498fed7dc0267"
+      },
+      {
+        "path": "field_eta.m",
+        "sha256": "c403382b281baab050a531d826a57a7301687bc9551c6e5c74f05b3ee9a706fa"
+      },
+      {
+        "path": "llg_file_sha256.m",
+        "sha256": "d3b68b3afdd4b821600c63431c539d21f68757072f87e8e013d5738f33e0bb1e"
+      },
+      {
+        "path": "llg_run_metadata.m",
+        "sha256": "cf5101314440a1ccf2e786b4c7e5da2fecb10aea5844e6babd3999b44afef33c"
+      },
+      {
+        "path": "normalize_params.m",
+        "sha256": "5687936ec338d1742520d18a0bd4150d325da14823bf60a93926c19134c73d44"
+      },
+      {
+        "path": "physical_constants.m",
+        "sha256": "9ffb8cd5709d9b7b6948ed95dbc04d130957234a8a740be0df4c53ad43bf7e5a"
+      },
+      {
+        "path": "rk4_4llg_solver.m",
+        "sha256": "3d7e4c6c0740ed49c964981093057a47cd3f056af7a57cfd8056f41b2f4b90ee"
+      },
+      {
+        "path": "validate_llg_output_path.m",
+        "sha256": "b6e7b3308734300df859797668dece15c624ca68fd67f75f4339982b17bc6f40"
+      },
+      {
+        "path": "validate_params.m",
+        "sha256": "9efbc6efef98734c1d84c311b9d601a60996f6686442ce19ca5e2da0371d4d3b"
+      }
+    ],
+    "cases": [
+      {
+        "name": "pma_relax_no_current",
+        "created_utc": "2026-11-19T15:51:04Z",
+        "retained_candidate": "benchmarks/current/tpfd8362d6_e99a_4211_a8b8_8d68eb44aa80/pma_relax_no_current.mat",
+        "candidate_sha256": "98061f9154b36fdf4c4c39158c1ea3fb30977d74e66a940bd7cbe332c7e6e2ca",
+        "reference_sha256": "124aa37cd7146e5c2c56def6b6976727fd8e2d9b60bd3cd7953d220d413c06f7",
+        "sample_count": 1201,
+        "timestamps_equal": true,
+        "effective_input_contract": "Passed existing strict comparator against cases[] in this manifest",
+        "max_abs_trajectory_error": 0,
+        "rms_trajectory_error": 0,
+        "final_m_diff": 0,
+        "max_norm_error": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "name": "pma_stt_current",
+        "created_utc": "2026-11-19T15:51:06Z",
+        "retained_candidate": "benchmarks/current/tpfd8362d6_e99a_4211_a8b8_8d68eb44aa80/pma_stt_current.mat",
+        "candidate_sha256": "426dba80e6bf9129d5e0aad6137c8fb45f2b60cfa9a68f353ba6cc8056d365a5",
+        "reference_sha256": "07d1891cef6e2679566fabdb70a3863c04573a9f969d252235d9b1174d1f07c3",
+        "sample_count": 1201,
+        "timestamps_equal": true,
+        "effective_input_contract": "Passed existing strict comparator against cases[] in this manifest",
+        "max_abs_trajectory_error": 0,
+        "rms_trajectory_error": 0,
+        "final_m_diff": 0,
+        "max_norm_error": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "name": "pma_sot_current",
+        "created_utc": "2026-11-19T15:51:08Z",
+        "retained_candidate": "benchmarks/current/tpfd8362d6_e99a_4211_a8b8_8d68eb44aa80/pma_sot_current.mat",
+        "candidate_sha256": "9a84aa73029a4cb14ad99f6c615cc0202892adca2974e1293e6dee81a72eaeb8",
+        "reference_sha256": "2119484e3246437d42f9883b0c26c60467e728837368ca933f8712afd23903aa",
+        "sample_count": 1201,
+        "timestamps_equal": true,
+        "effective_input_contract": "Passed existing strict comparator against cases[] in this manifest",
+        "max_abs_trajectory_error": 0,
+        "rms_trajectory_error": 0,
+        "final_m_diff": 0,
+        "max_norm_error": 1.1102230246251565e-16,
+        "passed": true
+      }
+    ],
+    "evidence_check": {
+      "checked_utc": "2026-12-03T08:44:47Z",
+      "matlab_version": "25.2.0.2998904 (R2025b)",
+      "action": "Re-compared retained R2024b outputs and extracted their saved metadata; no new integration or R2025b reproduction claim.",
+      "command": "matlab -wait -batch \"cd('D:/Git_control/spin_dynamics/ODE_LLG_integral'); addpath(pwd,'benchmarks'); compare_to_baseline(1e-10,'benchmarks/current/tpfd8362d6_e99a_4211_a8b8_8d68eb44aa80');\"",
+      "source_hash_matches": 14,
+      "source_check": "All recorded sources match both working-tree bytes and Git blobs at reproducing_source_commit.",
+      "comparator_sha256": "48173d378726f3bc5cb2cad76cce90ce8206cae7fb4ab28eef17acb94f31fb8c",
+      "matlab_exit_status": 0
+    },
+    "limitations": [
+      "Original reference-generation environment remains unknown.",
+      "Installed toolboxes are recorded inventory, not a claim that every toolbox is required.",
+      "Accepted scope is these three deterministic cases; no additional physical, stochastic or cross-platform validation.",
+      "Retained candidate MATs remain ignored local evidence; environment, source identities and comparison results are preserved here."
+    ]
+  },
   "component_order": [
     "x",
     "y",

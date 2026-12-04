@@ -66,6 +66,12 @@ current, STT-driven dynamics, and SOT-driven dynamics. Each figure shows
 [benchmarks/README.md](benchmarks/README.md) for instructions to regenerate
 and compare these trajectories.
 
+The accepted reproduction environment is Windows MATLAB R2024b Update 1,
+recorded with source hashes and exact three-case agreement in the
+[baseline manifest](benchmarks/baseline_manifest.json). The original reference
+generation environment remains unknown; see the
+[revalidation record](docs/cq01-revalidation-20261203.md).
+
 ### PMA relaxation without current
 
 ![Magnetization evolution for the PMA relaxation benchmark](benchmarks/figures/pma_relax_no_current_magnetization.png)
